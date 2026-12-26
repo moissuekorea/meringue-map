@@ -1,0 +1,1310 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>연희동 머랭롤 맛집지도 (36곳)</title>
+<meta name="description" content="연희동·연남·홍대·신촌·이대 머랭롤 판매처 36곳 위치, 실제 머랭롤 사진, 영업시간·인스타 한눈에 보기">
+<link rel="canonical" href="https://moissuekorea.github.io/yeonhui-meringue-map/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="연희동 머랭롤 맛집지도">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="연희동 머랭롤 맛집지도 (36곳)">
+<meta property="og:description" content="연희동·연남·홍대·신촌·이대 머랭롤 판매처 36곳 위치, 실제 머랭롤 사진, 영업시간·인스타 한눈에 보기">
+<meta property="og:url" content="https://moissuekorea.github.io/yeonhui-meringue-map/">
+<meta property="og:image" content="https://moissuekorea.github.io/yeonhui-meringue-map/img/hero-meringue.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="연희동 머랭롤 맛집지도 (36곳)">
+<meta name="twitter:description" content="연희동·연남·홍대·신촌·이대 머랭롤 판매처 36곳 위치, 실제 머랭롤 사진, 영업시간·인스타 한눈에 보기">
+<meta name="twitter:image" content="https://moissuekorea.github.io/yeonhui-meringue-map/img/hero-meringue.jpg">
+<style>
+  /*
+   * 3 concepts considered:
+   * 1) Glossy pastel patisserie gift box with scalloped paper edges
+   * 2) Bold red bakery awning street board
+   * 3) Live neighborhood dessert drop-map (like popular pop-up stock maps)
+   *    on warm cream map-paper with berry/caramel/plum/teal area pins (CHOSEN)
+   */
+
+  :root {
+    color-scheme: light;
+    --bg: #FFF9F2;
+    --bg-dot: #F6DFDF;
+    --map-bg: #FFF2E8;
+    --map-road: #FFFFFF;
+    --map-park: #F8DDE0;
+    --surface: #FFFFFF;
+    --surface-soft: #FCEEEF;
+    --surface-cream: #FFF5E9;
+    --ink: #4A1F28;
+    --muted: #8E5B65;
+    --line: #F0CBD0;
+    --brand-red: #D93848;
+    --brand-pink: #F2798F;
+    --brand-rose: #FFE3E8;
+    --brand-ivory: #FFF9F2;
+    --c-yeonhui: #D93848;
+    --c-yeonhui-soft: #FFE3E8;
+    --c-yeonnam: #E68A1E;
+    --c-yeonnam-soft: #FFF1DC;
+    --c-hongdae: #7B4CCB;
+    --c-hongdae-soft: #F1E9FC;
+    --c-sinchon: #1F9D8B;
+    --c-sinchon-soft: #E0F5F1;
+    --warn-bg: #FFF0E0;
+    --warn-ink: #A34118;
+    --kakao: #FEE500;
+    --kakao-ink: #191919;
+    --shadow: 0 10px 28px rgba(217, 56, 72, 0.12);
+    --radius: 20px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at 12% 0%, #FFE8EC 0%, #FFF9F2 45%, #FFF4EA 100%);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+
+  .app {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 14px 0;
+  }
+
+
+  .hero-banner {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    min-height: 118px;
+    background: #FFF2E8 url("img/hero-meringue.jpg") right center / cover no-repeat;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 16px;
+    gap: 10px;
+  }
+  .hero-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255,249,242,0.92) 0%, rgba(255,242,240,0.72) 48%, rgba(255,242,240,0.08) 100%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; min-width: 0; }
+  .hero-content h1 {
+    margin: 0;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--brand-red);
+  }
+  .hero-content .sub {
+    font-size: 12px;
+    color: var(--ink);
+    font-weight: 600;
+    margin-top: 4px;
+    opacity: 0.85;
+  }
+  .hero-banner .stats { position: relative; z-index: 1; }
+  @media (min-width: 860px) {
+    .hero-banner { min-height: 148px; padding: 20px 24px; }
+    .hero-content h1 { font-size: 30px; }
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .topbar h1 {
+    margin: 0;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .topbar .sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .stats {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .stat-pill span { color: var(--c-yeonhui); }
+
+  .search-row { margin-bottom: 8px; }
+  .search-input {
+    width: 100%;
+    height: 42px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    padding: 0 14px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--c-yeonhui); }
+
+  .filters {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+
+  .filter-btn {
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .filter-btn.active {
+    background: linear-gradient(135deg, var(--brand-red), var(--brand-pink));
+    border-color: transparent;
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(217, 56, 72, 0.28);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 860px) {
+    .layout {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      align-items: start;
+    }
+    .map-col { position: sticky; top: 12px; }
+  }
+
+  .map-shell {
+    position: relative;
+    background: var(--map-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .map-viewport {
+    position: relative;
+    width: 100%;
+    height: 410px;
+    touch-action: none;
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+  }
+  .map-viewport:active { cursor: grabbing; }
+
+  @media (min-width: 860px) {
+    .map-viewport { height: 500px; }
+  }
+
+  #mapSvg { width: 100%; height: 100%; display: block; }
+
+  .map-controls {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 5;
+  }
+
+  .ctrl-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.96);
+    color: var(--brand-red);
+    font: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    cursor: pointer;
+  }
+  .ctrl-btn.small { font-size: 11px; width: 40px; height: 34px; font-weight: 700; }
+
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    padding: 9px 12px;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.34);
+    z-index: 40;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+  }
+  .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+
+  .sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 86vh;
+    background: var(--surface);
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -10px 36px rgba(0,0,0,0.22);
+    z-index: 50;
+    transform: translateY(104%);
+    transition: transform .24s cubic-bezier(.22,.8,.28,1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .sheet.open { transform: translateY(0); }
+
+  @media (min-width: 860px) {
+    .sheet {
+      left: auto;
+      right: 20px;
+      bottom: 20px;
+      top: 20px;
+      width: 410px;
+      max-height: none;
+      border-radius: 20px;
+      transform: translateX(112%);
+    }
+    .sheet.open { transform: translateX(0); }
+  }
+
+  .sheet-grab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px 8px;
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+
+  .sheet-tabs { display: flex; gap: 6px; }
+  .stab {
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--muted);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .stab.active {
+    background: var(--brand-red);
+    border-color: var(--brand-red);
+    color: #FFFFFF;
+  }
+
+  .close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .sheet-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; }
+
+  .gallery {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    background: var(--surface-soft);
+  }
+  .gallery::-webkit-scrollbar { display: none; }
+  .gallery img {
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    display: block;
+  }
+  .gallery.multi img { flex: 0 0 86%; }
+
+  .photo-empty {
+    height: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: linear-gradient(135deg, var(--c-yeonhui-soft), var(--c-yeonnam-soft));
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    padding: 12px;
+  }
+
+  .sheet-body { padding: 14px 16px 18px; }
+
+  .badge-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+  .tag { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+  .tag.area-yeonhui { background: var(--c-yeonhui-soft); color: var(--c-yeonhui); }
+  .tag.area-yeonnam { background: var(--c-yeonnam-soft); color: var(--c-yeonnam); }
+  .tag.area-hongdae { background: var(--c-hongdae-soft); color: var(--c-hongdae); }
+  .tag.area-sinchon { background: var(--c-sinchon-soft); color: var(--c-sinchon); }
+  .tag.neutral { background: var(--surface-soft); color: var(--muted); }
+  .tag.conf-low { background: var(--warn-bg); color: var(--warn-ink); }
+
+  .detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .detail-title { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+  .detail-rating { margin-top: 2px; font-size: 12.5px; color: var(--muted); }
+
+  .mark-group { display: flex; gap: 6px; flex-shrink: 0; }
+  .mark-btn {
+    min-height: 40px;
+    padding: 0 11px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mark-btn.saved { background: var(--c-yeonhui); border-color: var(--c-yeonhui); color: #fff; }
+  .mark-btn.visited { background: var(--c-yeonnam); border-color: var(--c-yeonnam); color: #fff; }
+
+  .warn-box {
+    margin: 10px 0 0;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .menu-box {
+    margin: 12px 0;
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: var(--surface-soft);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .menu-box .label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--c-yeonnam);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .info-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13px; line-height: 1.45; }
+  .info-list li { display: grid; grid-template-columns: 54px 1fr; gap: 8px; align-items: start; }
+  .info-list .k { color: var(--muted); font-weight: 600; }
+
+  .copy-inline {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+  .action-btn {
+    min-height: 44px;
+    border-radius: 12px;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .action-btn.insta { background: var(--c-yeonhui-soft); color: var(--c-yeonhui); border-color: transparent; }
+  .action-btn.tel { background: var(--brand-red); color: #FFFFFF; border-color: var(--brand-red); }
+  .action-btn.kakao { background: var(--kakao); color: var(--kakao-ink); border-color: transparent; }
+
+  .gmap-wrap { padding: 12px; }
+  .gmap-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 300px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--surface-soft);
+  }
+  .gmap-caption { margin-top: 8px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+  .list-col { min-width: 0; }
+  .list-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 2px 2px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .shop-list { display: grid; gap: 8px; }
+  .shop-item {
+    width: 100%;
+    text-align: left;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 11px;
+    padding: 9px;
+    border-radius: 15px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  .shop-item.selected { border-color: var(--c-yeonhui); }
+
+  .thumb { width: 64px; height: 64px; border-radius: 11px; object-fit: cover; display: block; background: var(--surface-soft); }
+  .thumb-fallback {
+    width: 64px;
+    height: 64px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Jua", sans-serif;
+    font-size: 22px;
+    color: var(--c-yeonhui);
+    background: var(--c-yeonhui-soft);
+  }
+
+  .shop-meta { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+  .shop-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .shop-name { font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; }
+  .mini-tag { font-size: 10.5px; font-weight: 700; padding: 1.5px 5.5px; border-radius: 5px; background: var(--surface-soft); color: var(--muted); }
+  .mini-tag.saved { background: var(--c-yeonhui-soft); color: var(--c-yeonhui); }
+  .mini-tag.visited { background: var(--c-yeonnam-soft); color: var(--c-yeonnam); }
+  .mini-tag.warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .shop-menu { font-size: 12.5px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .shop-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .border-box {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+  .border-box h3 { margin: 0 0 6px; font-size: 13.5px; }
+  .border-box a { color: var(--c-yeonhui); font-weight: 700; text-decoration: none; }
+
+  .footer-cta {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .footer-cta a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 8px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--brand-red), var(--brand-pink));
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(217, 56, 72, 0.25);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13.5px;
+  }
+
+  .disclaimer { margin-top: 10px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(182, 42, 62, 0.94);
+    color: #fff;
+    padding: 9px 15px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s, transform .18s;
+    z-index: 90;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .pin { cursor: pointer; }
+  .pin-label {
+    font-family: "Pretendard", sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    paint-order: stroke;
+    stroke: var(--surface);
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
+    fill: var(--ink);
+    pointer-events: none;
+  }
+  .landmark-text {
+    font-family: "Pretendard", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    fill: var(--muted);
+    paint-order: stroke;
+    stroke: #FFF9F2;
+    stroke-width: 3px;
+    pointer-events: none;
+  }
+  .road-label {
+    font-family: "Pretendard", sans-serif;
+    font-size: 9.5px;
+    font-weight: 600;
+    fill: #B36E7A;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero-banner">
+    <div class="hero-content">
+      <h1>연희동 머랭롤 맛집지도</h1>
+      <div class="sub">핀 36곳 한눈에 · 누르면 소개·인스타·주소·공유</div>
+    </div>
+    <div class="stats">
+      <div class="stat-pill">찜 <span id="savedCount">0</span></div>
+      <div class="stat-pill">감 <span id="visitedCount">0</span></div>
+    </div>
+  </header>
+
+  <div class="search-row">
+    <input id="searchInput" class="search-input" type="search" placeholder="가게명·메뉴 검색 (예: 딸기, 피스타치오, 두바이, 연희)">
+  </div>
+
+  <nav class="filters" aria-label="권역 필터" id="filterBar"></nav>
+
+  <main class="layout">
+    <section class="map-col">
+      <div class="map-shell">
+        <div class="map-viewport" id="mapViewport">
+          <svg id="mapSvg" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" aria-label="연희동 주변 머랭롤 판매처 다중 핀 지도">
+            <g id="mapWorld">
+              <path d="M 60 510 Q 220 400 350 320 T 680 180 L 720 200 Q 410 350 260 440 T 95 540 Z" fill="var(--map-park)" opacity="0.65"/>
+              <ellipse cx="480" cy="110" rx="135" ry="70" fill="var(--map-park)" opacity="0.5"/>
+              <ellipse cx="140" cy="135" rx="90" ry="60" fill="var(--map-park)" opacity="0.38"/>
+              <g id="mapRoads" fill="none" stroke="var(--map-road)" stroke-linecap="round" stroke-linejoin="round"></g>
+              <g id="mapRoadLabels"></g>
+              <g id="mapLandmarks"></g>
+              <g id="mapPins"></g>
+            </g>
+          </svg>
+          <div class="map-controls">
+            <button type="button" class="ctrl-btn" id="zoomIn" aria-label="확대">+</button>
+            <button type="button" class="ctrl-btn" id="zoomOut" aria-label="축소">−</button>
+            <button type="button" class="ctrl-btn small" id="zoomReset" aria-label="전체 보기">전체</button>
+          </div>
+        </div>
+        <div class="map-legend">
+          <span class="legend-item"><i class="dot" style="background:var(--c-yeonhui)"></i><strong style="color:var(--c-yeonhui)">연희동</strong></span>
+          <span class="legend-item"><i class="dot" style="background:var(--c-yeonnam)"></i><strong style="color:var(--c-yeonnam)">연남권</strong></span>
+          <span class="legend-item"><i class="dot" style="background:var(--c-hongdae)"></i><strong style="color:var(--c-hongdae)">홍대·서교</strong></span>
+          <span class="legend-item"><i class="dot" style="background:var(--c-sinchon)"></i><strong style="color:var(--c-sinchon)">신촌·이대·증가로</strong></span>
+          <span class="legend-item" style="margin-left:auto">드래그 이동 · 핀 탭 → 상세</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="list-col">
+      <div class="list-head">
+        <span id="listTitle">전체 판매처</span>
+        <span id="visibleCount">36곳</span>
+      </div>
+      <div class="shop-list" id="shopList"></div>
+
+      <div class="border-box" id="borderBox">
+        <h3>경계 밖 참고 (조금 더 나가면 있는 곳)</h3>
+        <div id="borderList"></div>
+      </div>
+
+
+      <p class="disclaimer">
+        2026년 12월 26일 조사 기준 · 선별 없이 인스타·X·블로그·한눈콕·다이닝코드·Google에서 확인된 판매처를 모두 모았습니다. 머랭롤은 조기 품절·변동이 잦아 방문 전 인스타나 전화 확인을 권장해요. (36곳은 자체 지도에 다중 핀으로 표시하며, 핀을 누른 뒤 [구글맵 핀] 탭이나 카카오맵·구글맵 버튼으로 실제 지도와 연결됩니다.)
+      </p>
+    </section>
+  </main>
+</div>
+
+<div class="sheet-backdrop" id="sheetBackdrop"></div>
+<aside class="sheet" id="detailSheet" aria-label="가게 상세 정보">
+  <div class="sheet-grab">
+    <div class="sheet-tabs">
+      <button type="button" class="stab active" data-tab="info">소개 · 사진</button>
+      <button type="button" class="stab" data-tab="gmap">구글맵 핀</button>
+    </div>
+    <button type="button" class="close-btn" id="sheetClose" aria-label="닫기">×</button>
+  </div>
+  <div class="sheet-scroll">
+    <div id="tabInfo"></div>
+    <div id="tabGmap" style="display:none">
+      <div class="gmap-wrap" style="text-align:center;padding:24px 18px;">
+        <p style="margin:0 0 12px;font-size:14px;color:var(--ink);font-weight:700;" id="gmapCaption"></p>
+        <div style="display:grid;gap:8px;">
+          <a id="gmapExtGoogle" class="action-btn tel" href="#" target="_blank" rel="noopener">구글맵에서 열기</a>
+          <a id="gmapExtKakao" class="action-btn kakao" href="#" target="_blank" rel="noopener" style="display:none;">카카오맵에서 열기</a>
+        </div>
+        <p style="margin:12px 0 0;font-size:12px;color:var(--muted);">아래 버튼으로 지도 앱에서 정확한 위치 핀을 바로 열 수 있어요.</p>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+const _memStore = {};
+function safeGet(kind, key) {
+  try { return (kind === "local" ? window.localStorage : window.sessionStorage).getItem(key); }
+  catch (e) { return _memStore[kind + ":" + key] || null; }
+}
+function safeSet(kind, key, val) {
+  _memStore[kind + ":" + key] = String(val);
+  try { (kind === "local" ? window.localStorage : window.sessionStorage).setItem(key, val); }
+  catch (e) {}
+}
+function safeRemove(kind, key) {
+  delete _memStore[kind + ":" + key];
+  try { (kind === "local" ? window.localStorage : window.sessionStorage).removeItem(key); }
+  catch (e) {}
+}
+
+const BUNDLE = {"places": [{"id": "cwtch", "name": "쿠치 (cwtch)", "area": "연희동", "group": "연희동", "address": "서울 서대문구 연희로11라길 16 1층", "lat": 37.568693, "lng": 126.929886, "phone": "070-4070-0270", "instagram": "https://www.instagram.com/cafe.cwtch_/", "instaLabel": "@cafe.cwtch_", "kakao": "http://place.map.kakao.com/14065667", "googleMaps": "https://maps.google.com/?cid=14978227702063670660", "mapUrl": "http://place.map.kakao.com/14065667", "mapLabel": "카카오맵", "rating": "Google ★5.0 (3)", "hoursSat": "토 12:00–20:00", "hoursAll": "월 휴무 · 화–목 09:30–19:00 · 금 09:30–20:00 · 토 12:00–20:00 · 일 12:00–19:00", "menu": "생딸기머랭롤 8,500원", "note": "아담한 골목 카페 · 기네스크림라떼·바나나푸딩도 인기 · 두쫀쿠(두바이쫀득쿠키) 5,500원", "confidence": "확인됨 (다이닝코드 메뉴 2026-12, 한눈콕·Google)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 0.19, "photos": ["img/cwtch-meringue.jpg", "img/cwtch.jpg", "img/cwtch-2.jpg"]}, {"id": "limori", "name": "리모리", "area": "연희동", "group": "연희동", "address": "서울 서대문구 연희로11길 51 지하1층", "lat": 37.56858, "lng": 126.928904, "phone": "", "instagram": "https://www.instagram.com/cafelimori/", "instaLabel": "@cafelimori", "kakao": "http://place.map.kakao.com/942746537", "googleMaps": "", "mapUrl": "http://place.map.kakao.com/942746537", "mapLabel": "카카오맵", "rating": "", "hoursSat": "매일 11:00–18:00 (L.O 17:30)", "hoursAll": "매일 11:00–18:00 (라스트오더 17:30)", "menu": "피쵸베리 머랭롤 9,500원", "note": "브런치·디저트 겸용 · 포장·반려동물 동반 가능 · 전화번호 미확인", "confidence": "확인됨 (리뷰에이드/네이버 메뉴)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 0.2, "photos": ["img/limori-meringue.jpg"]}, {"id": "myomong", "name": "묘몽", "area": "연희동", "group": "연희동", "address": "서울 서대문구 연희로 134 1층", "lat": 37.569366, "lng": 126.93317, "phone": "0507-1306-6728", "instagram": "https://www.instagram.com/myomong.coffee", "instaLabel": "@myomong.coffee", "kakao": "http://place.map.kakao.com/1891306678", "googleMaps": "https://maps.google.com/?cid=5471890549341615984", "mapUrl": "http://place.map.kakao.com/1891306678", "mapLabel": "카카오맵", "rating": "Google ★4.8 (4)", "hoursSat": "매일 10:00–20:00 (L.O 19:30)", "hoursAll": "월–일 10:00–20:00 (라스트오더 19:30)", "menu": "머랭롤 (당일 라인업 인스타 확인)", "note": "연희로 대로변 카페 · 제철과일 프렌치토스트·바나나푸딩 인기 · ※ 2026-12-26(토) 다이닝코드에 임시휴무 표시 → 방문 전 확인", "confidence": "확인됨 (한눈콕 2026-12-20 등록, 다이닝코드)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 0.38, "photos": ["img/myomong-meringue.jpg", "img/myomong.jpg", "img/myomong-2.jpg"]}, {"id": "paindeie", "name": "뺑드이에", "area": "연희동", "group": "연희동", "address": "서울 서대문구 연희로 87 1층 103호 (연희동 188-88)", "lat": 37.566113, "lng": 126.93005, "phone": "0507-1422-1416", "instagram": "", "instaLabel": "", "kakao": "http://place.map.kakao.com/431632436", "googleMaps": "https://maps.google.com/?cid=14606983642901640767", "mapUrl": "http://place.map.kakao.com/431632436", "mapLabel": "카카오맵", "rating": "Google ★4.7 (10)", "hoursSat": "토 10:00–20:00 (다이닝코드·블로그) / Google 표기 10:00–19:00", "hoursAll": "화 휴무 · 월·수–금 08:30–21:00 · 토·일 10:00–20:00 (블로그 2026-10·다이닝코드) / Google은 월·일 휴무·화–토 10:00–19:00로 표기 → 확인 필요", "menu": "머랭롤 (견과류·콩포트 조합)", "note": "연희교차로 앞 인기 베이커리 · 테이크아웃 중심 · X 후기(2026-12-06 @daegullbab): “견과류 씹히고 쫀득, 콩포트 상큼달달” · 인스타 계정은 해킹 이슈 언급 있음", "confidence": "확인됨 (X 후기 2026-12-06 + 블로그)", "confLevel": "mid", "confShort": "SNS·후기", "distanceKm": 0.1, "photos": ["img/paindeie-meringue.jpg", "img/paindeie.jpg", "img/paindeie-2.jpg"]}, {"id": "lemignon", "name": "르미뇽", "area": "연희동", "group": "연희동", "address": "서울 서대문구 증가로 16 1층 103호 (연희동 92-20)", "lat": 37.569832, "lng": 126.931363, "phone": "", "instagram": "https://www.instagram.com/lemignon.cake/", "instaLabel": "@lemignon.cake", "kakao": "http://place.map.kakao.com/1816609885", "googleMaps": "", "mapUrl": "http://place.map.kakao.com/1816609885", "mapLabel": "카카오맵", "rating": "", "hoursSat": "토·일 12:00–17:00 (L.O 16:30)", "hoursAll": "월 휴무 · 화 14:00–19:00 · 수–금 12:00–19:00 · 토–일 12:00–17:00", "menu": "머랭롤 · 미뇽 롤케이크", "note": "주문제작 케이크(하트 레터 케이크 등) 병행 · 전화번호 미등록(카톡 채널 ‘르미뇽케이크’) · 마감 시간 변동 가능", "confidence": "확인됨 (한눈콕 2026-12-05 등록, 함께할개·케이크픽)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 0.34, "photos": ["img/lemignon-meringue.jpg"]}, {"id": "chagok", "name": "차곡파티세리 연남점", "area": "바로 옆 연남", "group": "연남권", "address": "서울 마포구 연희로 19 1층", "lat": 37.560595, "lng": 126.926432, "phone": "010-4868-0491", "instagram": "https://instagram.com/chagok_patisserie", "instaLabel": "@chagok_patisserie", "kakao": "http://place.map.kakao.com/2046558132", "googleMaps": "https://maps.google.com/?cid=3142631151561547643", "mapUrl": "http://place.map.kakao.com/2046558132", "mapLabel": "카카오맵", "rating": "Google ★5.0 (160)", "hoursSat": "매일 11:00–22:00", "hoursAll": "월–일 11:00–22:00", "menu": "생딸기 머랭롤 7,800원 · 두바이쫀득쿠키 5,500원", "note": "연희로 초입 · 밤 10시까지 운영 · 5성급 호텔 파티시에 운영 · PLOLE 리뷰(2026-12-04) “크림 덜 달고 사이즈 작아 디저트로 딱”", "confidence": "확인됨 (다이닝코드 메뉴, PLOLE 2026-12-04)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 0.78, "photos": ["img/chagok-meringue.jpg", "img/chagok.jpg"]}, {"id": "butter", "name": "버터앤쉘터 연남점", "area": "바로 옆 연남", "group": "연남권", "address": "서울 마포구 성미산로 170 1층 102호", "lat": 37.564144, "lng": 126.924595, "phone": "070-4415-6706 (0507-1354-6706)", "instagram": "https://www.instagram.com/butterandshelter", "instaLabel": "@butterandshelter", "kakao": "http://place.map.kakao.com/2133249478", "googleMaps": "https://maps.google.com/?cid=162337832056554121", "mapUrl": "http://place.map.kakao.com/2133249478", "mapLabel": "카카오맵", "rating": "Google ★4.9 (229)", "hoursSat": "매일 10:00–21:00", "hoursAll": "월–일 10:00–21:00", "menu": "머랭롤케이크(생딸기) 9,800원 · 머랭 롤케이크(라즈베리) 6,500원", "note": "공식 홈페이지 butterandshelter.com · 버터샌드·버터 슈페너 인기", "confidence": "확인됨 (다이닝코드 메뉴, 리뷰에이드)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 0.57, "photos": ["img/butter-meringue.jpg", "img/butter.jpg"]}, {"id": "ondwi", "name": "온뒤 (ondwi)", "area": "바로 옆 연남", "group": "연남권", "address": "서울 마포구 연남로3길 13 1층 102호", "lat": 37.561148, "lng": 126.921801, "phone": "0507-1313-0871", "instagram": "https://www.instagram.com/ondwi_seoul", "instaLabel": "@ondwi_seoul", "kakao": "http://place.map.kakao.com/740719848", "googleMaps": "https://maps.google.com/?cid=17840238864898884165", "mapUrl": "http://place.map.kakao.com/740719848", "mapLabel": "카카오맵", "rating": "Google ★5.0 (1)", "hoursSat": "금–일 11:00–22:00 (Google) / 다이닝코드 13:30–19:00 표기 – 확인 필요", "hoursAll": "월 휴무 · 화–목 09:00–18:00 · 금–일 11:00–22:00 (Google) · ※ 다이닝코드에 2026-12-26(토) 임시휴무 표시", "menu": "블루베리·라즈베리 크림치즈 머랭롤 8,500원 · 고구마 크림치즈 머랭롤 9,500원 · 딸기 크림치즈 머랭롤(겨울 시즌, 가격변동)", "note": "머랭 전문점 · 에어로프레스 커피 · 하퍼스바자/마리끌레르 머랭롤 맛집 선정", "confidence": "확인됨 (다이닝코드 메뉴, 언론 보도 2026-11~12)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 0.97, "photos": ["img/ondwi-meringue.jpg", "img/ondwi.jpg"]}, {"id": "fouretfouet", "name": "프에프에케이크 (Four et Fouet)", "area": "연희동 경계 증가로", "group": "신촌·이대·증가로", "address": "서울 서대문구 증가로10길 6 1층 (남가좌동)", "lat": 37.577785, "lng": 126.92328, "phone": "0507-1334-6327", "instagram": "https://www.instagram.com/fouretfouet_cake", "instaLabel": "@fouretfouet_cake", "kakao": "http://place.map.kakao.com/1631694747", "googleMaps": "https://maps.google.com/?cid=12101682184367041403", "mapUrl": "http://place.map.kakao.com/1631694747", "mapLabel": "카카오맵", "rating": "Google ★3.7 (3)", "hoursSat": "토 10:00–20:00", "hoursAll": "월–목 12:30–20:00 · 금–일 10:00–20:00", "menu": "(시즌추천) 딸기머랭롤 9,500원", "note": "파삭쫀득 머랭 + 딸기 한가득 + 수제 딸기라즈베리콩포트 + 마스카포네 함유 생크림 · 수제 케이크·휘낭시에 전문", "confidence": "확인됨 (다이닝코드 메뉴 2026-12, 한눈콕 2026-11-29 등록)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 1.34, "photos": ["img/fouretfouet-meringue.jpg", "img/fouretfouet.jpg"]}, {"id": "offset", "name": "오프셋 (OFFSET)", "area": "신촌·대현동", "group": "신촌·이대·증가로", "address": "서울 서대문구 신촌역로 22-5 청년푸드스토어 2층 36호 (대현동)", "lat": 37.558831, "lng": 126.94331, "phone": "", "instagram": "https://www.instagram.com/offsetttttttttt", "instaLabel": "@offsetttttttttt", "kakao": "", "googleMaps": "https://maps.google.com/?cid=17855906067045462278", "mapUrl": "https://maps.google.com/?cid=17855906067045462278", "mapLabel": "구글맵", "rating": "Google ★5.0 (1)", "hoursSat": "토·일 휴무", "hoursAll": "월–금 10:30–19:30 · 토·일 휴무", "menu": "머랭롤 (한눈콕 등록 · 상세 메뉴/가격 미확인)", "note": "2026-03 개업한 작은 빵집(인허가상 제과점) · 한눈콕 최근 등록(2026-12-23) · 토요일 휴무라 주말 방문 불가", "confidence": "등록 정보만 (한눈콕 2026-12-23, Google/Exa) — 방문 전 확인 권장", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 1.48, "photos": ["img/offset-meringue.jpg", "img/offset.jpg"]}, {"id": "lifecoffee", "name": "라이프커피 이대점", "area": "이대·대현동", "group": "신촌·이대·증가로", "address": "서울 서대문구 이화여대7길 14 1층", "lat": 37.558804, "lng": 126.945041, "phone": "010-2704-9986 (0507-0267-8417)", "instagram": "https://www.instagram.com/life_coffee_company/", "instaLabel": "@life_coffee_company", "kakao": "", "googleMaps": "https://maps.google.com/?cid=13338401257717701107", "mapUrl": "https://maps.google.com/?cid=13338401257717701107", "mapLabel": "구글맵", "rating": "Google ★4.6 (5)", "hoursSat": "토 10:00–18:00 (출처별 상이: 10:00–19:00 표기도 있음)", "hoursAll": "월–금 09:00–19:00 (다른 출처 08:00–20:00) · 토 10:00–18:00 · 일 휴무 ※ 출처별 영업시간 상이 – 확인 필요", "menu": "머랭롤 (한눈콕 등록 2026-11-29 · 현재 공개 메뉴판엔 소금빵·마들렌·커피만 확인됨)", "note": "에어로프레스 커피·소금빵·24시간 냉침 밀크티 · 머랭롤은 한눈콕 등록만 확인되어 신뢰도 낮음(시즌 메뉴 가능성)", "confidence": "낮음–중간 (한눈콕 등록만, 공개 메뉴판 미확인)", "confLevel": "low", "confShort": "등록 정보", "distanceKm": 1.61, "photos": ["img/lifecoffee.jpg"]}, {"id": "cafeepi", "name": "카페 에피", "area": "신촌·창천동", "group": "신촌·이대·증가로", "address": "서울 마포구 백범로1길 3 2층·루프탑", "lat": 37.554376, "lng": 126.937365, "phone": "0507-1479-0422", "instagram": "https://www.instagram.com/epi_oooo", "instaLabel": "@epi_oooo", "kakao": "http://place.map.kakao.com/72590855", "googleMaps": "https://maps.google.com/?cid=472818044887453158", "mapUrl": "http://place.map.kakao.com/72590855", "mapLabel": "카카오맵", "rating": "Google ★4.8 (9)", "hoursSat": "토 11:00–18:00 (다이닝코드엔 오늘(토) 휴무로 표기 – 확인 필요)", "hoursAll": "월–수·금 11:00–22:00 · 목 11:00–21:00 · 토 11:00–18:00 · 일 휴무 (Google 기준)", "menu": "트리플베리 무스크림 머랭롤 7,500원 · 얼그레이 초코크림 머랭롤 7,500원", "note": "크림치즈+생크림 무스에 트리플베리 / 얼그레이+초코크림 조합 · 신촌역 인근 루프탑 카페", "confidence": "확인됨 (다이닝코드 메뉴 2026-12)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 1.55, "photos": ["img/cafeepi-meringue.jpg", "img/cafeepi.jpg"]}, {"id": "sogak", "name": "소각커피 홍대본점 (SOGAK)", "area": "홍대입구·동교동", "group": "홍대·서교", "address": "서울 마포구 월드컵북로 24 1층 101호 (동교동 205-5)", "lat": 37.557016, "lng": 126.919787, "phone": "010-8287-0017", "instagram": "https://www.instagram.com/sogak.kr/", "instaLabel": "@sogak.kr", "kakao": "http://place.map.kakao.com/731237436", "googleMaps": "https://maps.google.com/?cid=5740636166916877508", "mapUrl": "http://place.map.kakao.com/731237436", "mapLabel": "카카오맵", "rating": "Google ★4.9 (144)", "hoursSat": "토 12:00–20:00", "hoursAll": "월–금 12:00–19:00 · 토·일 12:00–20:00", "menu": "머랭롤케이크 9,500원 (HeyYumi) · 머랭산도도 판매(한눈콕)", "note": "후르츠산도·블랙오크 아인슈페너 인기 · 붙어 있는 같은 건물 102호에 ‘무슈랑’ 있음", "confidence": "확인됨 (다이닝코드·한눈콕 2026-11-29, HeyYumi 메뉴)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 1.43, "photos": ["img/sogak-meringue.jpg", "img/sogak.jpg"]}, {"id": "rafhouse", "name": "라프하우스", "area": "연남동", "group": "연남권", "address": "서울 마포구 동교로32길 10 2층", "lat": 37.560666, "lng": 126.924775, "phone": "02-337-7353 (0507-1389-7353)", "instagram": "https://www.instagram.com/rafhouse_seoul", "instaLabel": "@rafhouse_seoul", "kakao": "http://place.map.kakao.com/675120268", "googleMaps": "https://maps.google.com/?cid=7747016592197937419", "mapUrl": "http://place.map.kakao.com/675120268", "mapLabel": "카카오맵", "rating": "Google ★3.8 (11) · 다이닝코드 4.4 (10)", "hoursSat": "토 12:00–21:00", "hoursAll": "월–수·금 14:00–22:00 · 목 14:30–22:00 · 토·일 12:00–21:00", "menu": "생딸기 머랭롤 9,500원 (라즈베리콩포트+생딸기) · 생딸기머랭롤(초코) 10,800원 · 머랭롤라드 8,800원 · 파블로바 12,000원", "note": "파블로바 6년차 카페 · X 후기(2026-12-13·14) “첫 머랭롤” 등 최근 방문 꾸준", "confidence": "확인됨 (다이닝코드 메뉴, X 2026-12-13/14)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 0.84, "photos": ["img/rafhouse-meringue.jpg", "img/rafhouse.jpg"]}, {"id": "ohrange", "name": "오랑지", "area": "연남동", "group": "연남권", "address": "서울 마포구 동교로38길 13 2층", "lat": 37.562054, "lng": 126.925005, "phone": "0507-1436-5259", "instagram": "https://www.instagram.com/ohrange.cafe", "instaLabel": "@ohrange.cafe", "kakao": "http://place.map.kakao.com/1007372949", "googleMaps": "https://maps.google.com/?cid=17144220056930960546", "mapUrl": "http://place.map.kakao.com/1007372949", "mapLabel": "카카오맵", "rating": "Google ★4.6 (105)", "hoursSat": "토 12:00–18:00 (다이닝코드) / Google 12:00–20:00 표기 – 확인 필요", "hoursAll": "화 휴무 · 월·수–일 12:00–20:00 (Google 기준) · 다이닝코드 12:00–18:00", "menu": "머랭롤 (가격 변동 · 생딸기+비법크림) · 머랭산도 판매(한눈콕)", "note": "X 후기(2026-12-12 @BBERRY_V) “오랑지 딸기머랭롤 너무 맛있다” · 토끼산도도 인기", "confidence": "확인됨 (다이닝코드 메뉴, X 2026-12-12, 한눈콕)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 0.7, "photos": ["img/ohrange-meringue.jpg", "img/ohrange.jpg"]}, {"id": "lenuage", "name": "르누아즈", "area": "연남동", "group": "연남권", "address": "서울 마포구 동교로46길 42-9 지층 (연남동 383-91)", "lat": 37.561722, "lng": 126.926706, "phone": "0507-1387-7396", "instagram": "https://www.instagram.com/lenuage_seoul", "instaLabel": "@lenuage_seoul", "kakao": "http://place.map.kakao.com/1766799976", "googleMaps": "https://maps.google.com/?cid=2846147478383131836", "mapUrl": "http://place.map.kakao.com/1766799976", "mapLabel": "카카오맵", "rating": "Google ★4.7 (20) · 네이버 4.92 (586)", "hoursSat": "토 11:00–21:00", "hoursAll": "수 휴무 · 월·화·목·금 12:00–21:00 · 토·일 11:00–21:00", "menu": "머랭롤라드(머랭롤) 9,800원", "note": "프렌치 디저트 파티스리 · 블루리본 서베이 4년 연속 수록 · 네이버 예약 가능", "confidence": "확인됨 (다이닝코드·한콕 메뉴 2026-12-08)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 0.65, "photos": ["img/lenuage-meringue.jpg", "img/lenuage.jpg"]}, {"id": "overdeep", "name": "오버딥", "area": "연남동", "group": "연남권", "address": "서울 마포구 성미산로 149-8 (2·3층, 루프탑)", "lat": 37.564649, "lng": 126.922933, "phone": "02-6380-0061 (0507-1474-0447)", "instagram": "https://www.instagram.com/overdeep_yeonnam/", "instaLabel": "@overdeep_yeonnam", "kakao": "http://place.map.kakao.com/1909729939", "googleMaps": "https://maps.google.com/?cid=14324064666162136490", "mapUrl": "http://place.map.kakao.com/1909729939", "mapLabel": "카카오맵", "rating": "Google ★4.7 (55) · 다이닝코드 3.6 (11)", "hoursSat": "토 11:00–21:00", "hoursAll": "월 휴무 · 화–일 11:00–21:00", "menu": "딸기 바닐라 머랭롤 9,500원 · 딸기 피스타치오 머랭롤 10,500원", "note": "바다 컨셉 인테리어·루프탑 · 파도크림라떼 인기", "confidence": "확인됨 (다이닝코드 메뉴 2026-12)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 0.68, "photos": ["img/overdeep-meringue.jpg", "img/overdeep.jpg"]}, {"id": "dalkomdajung", "name": "달콤다정 연남점", "area": "연남동", "group": "연남권", "address": "서울 마포구 동교로38길 33-21 2층", "lat": 37.562102, "lng": 126.92619, "phone": "0507-1314-1684 (02-6339-9633)", "instagram": "https://www.instagram.com/dalkomdajung", "instaLabel": "@dalkomdajung", "kakao": "http://place.map.kakao.com/1961166172", "googleMaps": "https://maps.google.com/?cid=7365709169302979076", "mapUrl": "http://place.map.kakao.com/1961166172", "mapLabel": "카카오맵", "rating": "Google ★4.8 (13)", "hoursSat": "토 12:00–21:30", "hoursAll": "월 12:00–20:30 · 화–목·일 12:00–21:00 · 금·토 12:00–21:30", "menu": "딸기머랭롤케이크 (포장) 9,500원", "note": "1인 2개까지 · 30분 내 픽업(연락 없으면 자동취소) · 보냉포장 +1,000원 · 브랜드 X 공지 2026-11-27 머랭롤 출시", "confidence": "확인됨 (다이닝코드 메뉴, X @dalkomdajung 2026-11-27, 한눈콕 2026-11-30)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 0.64, "photos": ["img/dalkomdajung-meringue.jpg", "img/dalkomdajung.jpg"]}, {"id": "circleheart", "name": "써클하트스퀘어 (circle heart square)", "area": "연남동", "group": "연남권", "address": "서울 마포구 동교로38길 27-8", "lat": 37.561767, "lng": 126.925864, "phone": "010-5537-7015", "instagram": "https://www.instagram.com/circle.heart.square", "instaLabel": "@circle.heart.square", "kakao": "", "googleMaps": "https://maps.google.com/?cid=15408834449882263609", "mapUrl": "https://maps.google.com/?cid=15408834449882263609", "mapLabel": "구글맵", "rating": "Google ★5.0 (1)", "hoursSat": "토 12:00–17:00", "hoursAll": "월 휴무 · 화–금 12:00–19:00 · 토·일 12:00–17:00", "menu": "딸기 머랭롤 (가격 미확인 · 2026-12-01 Threads 출시 공지)", "note": "주문제작 케이크샵(레터링 케이크) · 공식 Threads 2026-12-01 “써하스표 딸기 머랭롤 출시 – 겉 파삭, 속 쫀쫀, 달콤한 크림+상큼 딸기”", "confidence": "중간 (공식 Threads 2026-12-01, Google 5.0(1)) · 가격/상시 판매 확인 필요", "confLevel": "mid", "confShort": "SNS·후기", "distanceKm": 0.69, "photos": ["img/circleheart-meringue.jpg", "img/circleheart.jpg"]}, {"id": "atthemoment", "name": "앳더모먼트", "area": "연남동", "group": "연남권", "address": "서울 마포구 동교로38길 42-6 102호", "lat": 37.561045, "lng": 126.925515, "phone": "010-9463-6994 (0507-1308-6994)", "instagram": "https://www.instagram.com/atthemoment_cafe", "instaLabel": "@atthemoment_cafe", "kakao": "http://place.map.kakao.com/508756518", "googleMaps": "https://maps.google.com/?cid=15340731161408132129", "mapUrl": "http://place.map.kakao.com/508756518", "mapLabel": "카카오맵", "rating": "Google ★4.8 (10)", "hoursSat": "매일 13:00–23:00", "hoursAll": "월–일 13:00–23:00", "menu": "딸기 머랭롤(포장 불가) 9,500원", "note": "머랭시트+샹티크림+딸기퓨레+생딸기 · 평일은 극소량만 제작 · LP 카페", "confidence": "확인됨 (다이닝코드 메뉴 2026-12, 한눈콕 2026-12-23)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 0.77, "photos": ["img/atthemoment-meringue.jpg", "img/atthemoment.jpg"]}, {"id": "macaronronron", "name": "마카롱롱롱", "area": "연남동", "group": "연남권", "address": "서울 마포구 성미산로26길 8 1층 102호 (연남동 252-9)", "lat": 37.563416, "lng": 126.922234, "phone": "0507-1486-0392 (02-6052-0303)", "instagram": "https://www.instagram.com/maca_ronronron", "instaLabel": "@maca_ronronron", "kakao": "http://place.map.kakao.com/22172758", "googleMaps": "https://maps.google.com/?cid=16776922552495728457", "mapUrl": "http://place.map.kakao.com/22172758", "mapLabel": "카카오맵", "rating": "Google ★4.1 (143)", "hoursSat": "토 11:00–20:00 (다이닝코드) / Google 10:00–20:33", "hoursAll": "월 12:30–20:33 · 화–토 10:00–20:33 · 일 12:30–20:33 (Google) · 휴무일 없음", "menu": "생딸기머랭롤 9,500원", "note": "마카롱·두바이쫀득쿠키(6,500원)·두바이초콜릿 전문", "confidence": "확인됨 (다이닝코드 메뉴 2026-12)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 0.79, "photos": ["img/macaronronron-meringue.jpg", "img/macaronronron.jpg"]}, {"id": "imisweets", "name": "이미양과자", "area": "연남동", "group": "연남권", "address": "서울 마포구 연남로 51-1 1층", "lat": 37.563774, "lng": 126.920297, "phone": "010-4813-5228", "instagram": "https://www.instagram.com/imi.sweets_", "instaLabel": "@imi.sweets_", "kakao": "http://place.map.kakao.com/1076720421", "googleMaps": "https://maps.google.com/?cid=2467058648930628569", "mapUrl": "http://place.map.kakao.com/1076720421", "mapLabel": "카카오맵", "rating": "Google ★4.8 (26)", "hoursSat": "토 12:00–21:00", "hoursAll": "월·화 휴무 · 수–일 12:00–21:00", "menu": "딸기 머랭롤 6,500원 · 무화과 머랭롤 6,000원 · 멜론 머랭롤 6,000원", "note": "가격이 동네에서 낮은 편(6천원대) · 웰컴 드링크 제공 · 에끌레어·홈런볼도 인기", "confidence": "확인됨 (X @sweetsalt_magic 2026-11-22·12-06, PLOLE 리뷰 2026-12)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 0.93, "photos": ["img/imisweets-meringue.jpg", "img/imisweets.jpg"]}, {"id": "vimutti", "name": "비뮤티커피", "area": "연남동", "group": "연남권", "address": "서울 마포구 연남로5길 9 1층 102호", "lat": 37.562038, "lng": 126.921417, "phone": "0507-1435-7440 (0503-7151-6513)", "instagram": "https://www.instagram.com/vimutti.seoul", "instaLabel": "@vimutti.seoul", "kakao": "http://place.map.kakao.com/1071445829", "googleMaps": "https://maps.google.com/?cid=6405868870048020481", "mapUrl": "http://place.map.kakao.com/1071445829", "mapLabel": "카카오맵", "rating": "Google ★4.9 (41)", "hoursSat": "토 09:00–18:00", "hoursAll": "화 휴무 · 월·수–금 08:00–18:00 · 토·일 09:00–18:00", "menu": "딸기 머랭 롤케이크 8,000원", "note": "딸기+마스카포네 크림 · 딸기 프렌치토스트 13,000원 · 필터커피 전문 · X 후기(2026-12-25) “딸기 꽉 차 있고 레몬제스트+마스카포네 크림 조합 좋다”", "confidence": "확인됨 (다이닝코드 메뉴, X @mukeobolgae 2026-12-25)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 0.94, "photos": ["img/vimutti-meringue.jpg", "img/vimutti.jpg"]}, {"id": "pluming", "name": "플루밍", "area": "연남동", "group": "연남권", "address": "서울 마포구 연남로13길 9 1층 101호 (연남동 487-424)", "lat": 37.566705, "lng": 126.916822, "phone": "02-2039-0430", "instagram": "https://www.instagram.com/_pluming_cafe", "instaLabel": "@_pluming_cafe", "kakao": "http://place.map.kakao.com/1715663913", "googleMaps": "https://maps.google.com/?cid=3268429609127261821", "mapUrl": "http://place.map.kakao.com/1715663913", "mapLabel": "카카오맵", "rating": "Google ★5.0 (3)", "hoursSat": "토 12:00–19:30 (L.O 19:00)", "hoursAll": "월·화 휴무 · 수–일 12:00–19:30 (라스트오더 19:00)", "menu": "머랭롤케이크(딸기베리) 9,500원 · 초코딸기 머랭롤 11,000원", "note": "머랭롤 + 우유크림·레드커런트 콩포트 / 딸기·초코크림 · 엔젤후르츠 케이크·키티롤 인기", "confidence": "확인됨 (다이닝코드 메뉴 2026-12)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 1.16, "photos": ["img/pluming-meringue.jpg", "img/pluming.jpg"]}, {"id": "witchandgretel", "name": "위치앤그레텔", "area": "연남동", "group": "연남권", "address": "서울 마포구 성미산로17길 62 1층", "lat": 37.564223, "lng": 126.917575, "phone": "070-4027-1755", "instagram": "https://www.instagram.com/witch_and_gretel", "instaLabel": "@witch_and_gretel", "kakao": "http://place.map.kakao.com/362902426", "googleMaps": "https://maps.google.com/?cid=17725638402130359344", "mapUrl": "http://place.map.kakao.com/362902426", "mapLabel": "카카오맵", "rating": "Google ★4.8 (12)", "hoursSat": "토 12:00–19:00", "hoursAll": "월·일 휴무 · 화–토 12:00–19:00", "menu": "생딸기 머랭롤 9,500원", "note": "라즈베리잼 + 동물성 100% 요거트크림 + 생딸기 · 반려동물 동반·배달 가능", "confidence": "확인됨 (다이닝코드 메뉴 2026-12)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 1.14, "photos": ["img/witchandgretel-meringue.jpg", "img/witchandgretel.jpg"]}, {"id": "areandam", "name": "알앤엠 (Are&am)", "area": "연남동", "group": "연남권", "address": "서울 마포구 성미산로17길 12 1층 (연남동 487-93)", "lat": 37.562111, "lng": 126.918225, "phone": "070-7631-0909 (0507-1335-0910)", "instagram": "https://instagram.com/are.and.am", "instaLabel": "@are.and.am", "kakao": "http://place.map.kakao.com/2022136907", "googleMaps": "https://maps.google.com/?cid=14295816716686874674", "mapUrl": "http://place.map.kakao.com/2022136907", "mapLabel": "카카오맵", "rating": "Google ★4.7 (49)", "hoursSat": "토 12:30–21:00", "hoursAll": "월–목·일 12:30–20:30 · 금·토 12:30–21:00", "menu": "베리 머랭롤 9,500원", "note": "요거트 생크림+라즈베리잼+생딸기 · 메리딸기 파블로바 9,500원 · 10개 이상 단체 예약 주문 가능(카카오톡 areandam)", "confidence": "확인됨 (다이닝코드 메뉴, 공식 블로그 2026-12-06/11, 한눈콕 2026-12-23)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 1.17, "photos": ["img/areandam-meringue.jpg", "img/areandam.jpg"]}, {"id": "alwaysaugust", "name": "올웨이즈어거스트 연남점", "area": "연남동", "group": "연남권", "address": "서울 마포구 연남로 71 1층", "lat": 37.565323, "lng": 126.919186, "phone": "", "instagram": "https://instagram.com/alwaysau8ust", "instaLabel": "@alwaysau8ust", "kakao": "http://place.map.kakao.com/843297307", "googleMaps": "https://maps.google.com/?cid=7905445374066784331", "mapUrl": "http://place.map.kakao.com/843297307", "mapLabel": "카카오맵", "rating": "Google ★4.7 (9)", "hoursSat": "매일 11:00–21:00", "hoursAll": "월–일 11:00–21:00", "menu": "무화과 머랭 롤라드 8,900원 (X 2026-10-24)", "note": "로스터스 카페 · 머랭롤은 시즌(무화과) 메뉴 후기 기준 → 현재 판매 여부 확인 필요", "confidence": "중간 (X @sweetsalt_magic 2026-10-24 단일 후기, 시즌 메뉴)", "confLevel": "mid", "confShort": "SNS·후기", "distanceKm": 0.97, "photos": ["img/alwaysaugust-meringue.jpg", "img/alwaysaugust.jpg"]}, {"id": "officeof", "name": "오피스오브", "area": "연남동", "group": "연남권", "address": "서울 마포구 성미산로 107", "lat": 37.562057, "lng": 126.918886, "phone": "070-8882-7793 (0507-1413-7853)", "instagram": "https://www.instagram.com/officeof___", "instaLabel": "@officeof___", "kakao": "http://place.map.kakao.com/1305999829", "googleMaps": "https://maps.google.com/?cid=4673931359732634151", "mapUrl": "http://place.map.kakao.com/1305999829", "mapLabel": "카카오맵", "rating": "Google ★4.3 (21)", "hoursSat": "토 11:30–20:30", "hoursAll": "화 휴무 · 월·수–일 11:30–20:30", "menu": "딸기요거머랭롤 · 두바이 머랭롤 (가격 변동)", "note": "두쫀쿠·흑임자크림파운드·모찌치즈케이크 인기 · X 후기(2026-11-28) “두바이 머랭롤”", "confidence": "확인됨 (다이닝코드 메뉴, X @everybitecount 2026-11-28)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 1.12, "photos": ["img/officeof-meringue.jpg", "img/officeof.jpg"]}, {"id": "acont", "name": "아꽁뜨 (Aconte)", "area": "연남동·연희동 경계", "group": "연남권", "address": "서울 마포구 동교로51길 3 1층 (연남동 225-50)", "lat": 37.564412, "lng": 126.926331, "phone": "070-4799-6871", "instagram": "https://www.instagram.com/acont_seoul", "instaLabel": "@acont_seoul", "kakao": "", "googleMaps": "https://maps.google.com/?cid=13611971674389340270", "mapUrl": "https://maps.google.com/?cid=13611971674389340270", "mapLabel": "구글맵", "rating": "Google ★4.6 (31)", "hoursSat": "토 12:00–20:00", "hoursAll": "월·화 휴무 · 수–일 12:00–20:00 (소진 시 마감)", "menu": "시트러스 머랭롤 · 딸기자스민 머랭롤 (가격 미확인 · 2026-12 X 후기 기준)", "note": "파블로바·밀푀유·휘낭시에로 유명한 프리미엄 디저트 · X @Muk_mi_sae 2026-12-13 “머랭롤 완성도 높음, 시트러스 머랭롤 자몽·오렌지+요거트크림”, 12-17 “딸기자스민 머랭롤” · 공식 메뉴판 게시 여부 확인 필요", "confidence": "중간 (X 후기 2건 2026-12-13/17, 다이닝코드 메뉴엔 미표기)", "confLevel": "mid", "confShort": "SNS·후기", "distanceKm": 0.43, "photos": ["img/acont-meringue.jpg", "img/acont.jpg"]}, {"id": "bananaharuki", "name": "바나나하루키", "area": "연남동", "group": "연남권", "address": "서울 마포구 동교로38길 6 3층", "lat": 37.561662, "lng": 126.92468, "phone": "070-7789-0112", "instagram": "https://www.instagram.com/banana_haruki", "instaLabel": "@banana_haruki", "kakao": "", "googleMaps": "https://maps.google.com/?cid=13842360299367924896", "mapUrl": "https://maps.google.com/?cid=13842360299367924896", "mapLabel": "구글맵", "rating": "Google ★4.3 (71)", "hoursSat": "토 12:00–22:00", "hoursAll": "월 휴무 · 화–토 12:00–22:00 · 일 12:00–21:00", "menu": "딸기머랭롤 9,000원", "note": "케이크 전문 카페 · 베리쇼트·바나나 케이크 인기", "confidence": "확인됨 (다이닝코드 메뉴 2026-12)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 0.76, "photos": ["img/bananaharuki-meringue.jpg", "img/bananaharuki.jpg"]}, {"id": "monsieurang", "name": "무슈랑", "area": "홍대입구·동교동", "group": "홍대·서교", "address": "서울 마포구 월드컵북로 24 1층 102호 (동교동 205-5)", "lat": 37.557012, "lng": 126.919821, "phone": "0507-1434-0766", "instagram": "https://www.instagram.com/monsieurang_cake/", "instaLabel": "@monsieurang_cake", "kakao": "", "googleMaps": "https://maps.google.com/?cid=4564313048057633510", "mapUrl": "https://maps.google.com/?cid=4564313048057633510", "mapLabel": "구글맵", "rating": "Google ★5.0 (15)", "hoursSat": "토 12:00–20:00 (L.O 19:30)", "hoursAll": "월–금 11:00–20:30 · 토·일 12:00–20:00 (라스트오더 19:30) (Google 일요일 표기는 오류로 보임)", "menu": "딸기 머랭롤 10,500원", "note": "머랭을 바삭하게 구워 수제 라즈베리딸기잼·딸기 듬뿍 · 소각커피와 같은 건물 101·102호 · 파블로바 하프 14,000원", "confidence": "확인됨 (다이닝코드 메뉴 2026-12)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 1.43, "photos": ["img/monsieurang-meringue.jpg", "img/monsieurang.jpg"]}, {"id": "coffee8810", "name": "8810 커피컴퍼니", "area": "연남동", "group": "연남권", "address": "서울 마포구 월드컵북로6길 88-10 (동교동)", "lat": 37.559845, "lng": 126.922981, "phone": "070-4903-7370", "instagram": "", "instaLabel": "", "kakao": "", "googleMaps": "https://maps.google.com/?cid=5007436419107529258", "mapUrl": "https://maps.google.com/?cid=5007436419107529258", "mapLabel": "구글맵", "rating": "Google ★4.5 (127)", "hoursSat": "토 10:00–21:30", "hoursAll": "월–금 08:00–21:30 · 토·일 10:00–21:30", "menu": "딸기 머랭롤 8,800원 · 두바이 머랭롤 9,500원", "note": "대형 카공 카페 · 생과일 롤케이크 7,000원 · 생딸기 크림라떼 7,500원", "confidence": "확인됨 (다이닝코드 메뉴 2026-12)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 1.01, "photos": ["img/coffee8810.jpg"]}, {"id": "balconygarden", "name": "발코니가든 (Balcony Garden)", "area": "홍대·서교동", "group": "홍대·서교", "address": "서울 마포구 어울마당로 155-1 4층", "lat": 37.55693, "lng": 126.927089, "phone": "02-332-1371 (0507-1315-1387)", "instagram": "", "instaLabel": "네이버 예약", "kakao": "", "googleMaps": "https://maps.google.com/?cid=9808773914104279670", "mapUrl": "https://maps.google.com/?cid=9808773914104279670", "mapLabel": "구글맵", "rating": "Google ★4.8 (368)", "hoursSat": "토 12:30–23:00", "hoursAll": "월 13:30–23:00 · 화–목 13:00–23:00 · 금 12:00–23:00 · 토 12:30–23:00 · 일 12:00–23:00", "menu": "딸기 머랭롤 10,500원 · 딸기 피스타치오 머랭롤 9,800원 · 블루베리 머랭롤 9,500원 · 후루츠머랭롤케이크 11,500원", "note": "루프탑 뷰 · 딸기/초코 케이크·크로플도 인기 · 생딸기+마스카포네 크림 파블로바 스타일", "confidence": "확인됨 (다이닝코드 메뉴 2026-12)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 1.15, "photos": ["img/balconygarden-meringue.jpg"]}, {"id": "oscar", "name": "오스카 커피부스", "area": "홍대입구·동교동", "group": "홍대·서교", "address": "서울 마포구 동교로 187", "lat": 37.557179, "lng": 126.921961, "phone": "", "instagram": "https://www.instagram.com/oscar_coffeebooth/", "instaLabel": "@oscar_coffeebooth", "kakao": "", "googleMaps": "https://maps.google.com/?cid=993608202064871959", "mapUrl": "https://maps.google.com/?cid=993608202064871959", "mapLabel": "구글맵", "rating": "Google ★4.7 (29)", "hoursSat": "토 12:00–21:00", "hoursAll": "월–금 11:00–20:00 · 토·일 12:00–21:00", "menu": "머랭롤 9,500원", "note": "머랭시트+마스카포네크림+라즈베리 콩포트 · 필터커피 전문", "confidence": "확인됨 (다이닝코드 메뉴 2026-12)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 1.3, "photos": ["img/oscar.jpg"]}, {"id": "jovular", "name": "조블라 (Jovular)", "area": "홍대·서교동", "group": "홍대·서교", "address": "서울 마포구 어울마당로 136-10 1층", "lat": 37.555715, "lng": 126.925098, "phone": "0507-1355-9243 (070-8787-1913)", "instagram": "", "instaLabel": "", "kakao": "", "googleMaps": "https://maps.google.com/?cid=14040896054463142877", "mapUrl": "https://maps.google.com/?cid=14040896054463142877", "mapLabel": "구글맵", "rating": "", "hoursSat": "토 09:00–24:00 (Google·다이닝코드 표기)", "hoursAll": "월–일 09:00–24:00", "menu": "머랭롤 14,900원 (딸기 와르르) · 피스타치오 머랭롤 17,400원 · 딸기초코 가나슈 머랭롤 16,900원 · 딸기 요거트 머랭롤 17,500원 · 홀케이크 44,900~49,900원", "note": "머랭롤 크기·가격이 큰 편(홀케이크급) · 젤라또·브라우니도 판매", "confidence": "확인됨 (다이닝코드 메뉴 2026-12) · 가격이 높은 편", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 1.33, "photos": ["img/jovular-meringue.jpg", "img/jovular.jpg"]}, {"id": "viennoiserie", "name": "비엔누아즈리 리에 (Viennoiserie liée)", "area": "홍대·서교동", "group": "홍대·서교", "address": "서울 마포구 서교동 449-43 1층", "lat": 37.55701, "lng": 126.917444, "phone": "02-6080-1608", "instagram": "https://www.instagram.com/liee.kr", "instaLabel": "@liee.kr", "kakao": "", "googleMaps": "https://maps.google.com/?cid=16641894041186777665", "mapUrl": "https://maps.google.com/?cid=16641894041186777665", "mapLabel": "구글맵", "rating": "Google ★5.0 (85)", "hoursSat": "토 08:30–16:30", "hoursAll": "월·일 휴무 · 화–금 08:30–19:00 · 토 08:30–16:30", "menu": "리에의 딸기머랭롤 9,000원", "note": "쫀쫀 요거트 치즈크림 + 생딸기 + 산딸기콩포트 + 라임제스트 · 베이커리(croissant·에그타르트) 전문", "confidence": "확인됨 (다이닝코드 메뉴 2026-12)", "confLevel": "high", "confShort": "메뉴 확인", "distanceKm": 1.57, "photos": ["img/viennoiserie.jpg"]}], "border": [{"name": "카쥬카쥬", "area": "서교동 (홍대)", "address": "서울 마포구 홍익로5길 51 1층", "menu": "생딸기 파블로바 머랭롤 8,000원 · 말차 딸기 8,500원 · 후르츠 파블로바 머랭롤 7,500원", "distanceKm": 1.79, "kakao": "kazu-kazu.com"}, {"name": "만월다방 시네마", "area": "홍대·서교동", "address": "서울 마포구 와우산로 76 2층", "menu": "머랭롤 케이크 10,000원", "distanceKm": 1.85, "kakao": ""}, {"name": "9ram", "area": "망원동", "address": "서울 마포구 포은로 105 2층 (망원동)", "menu": "딸기 러시안 머랭롤 9,500원", "distanceKm": 2.53, "kakao": ""}, {"name": "메르시네코", "area": "망원동", "address": "서울 마포구 희우정로 47 1층", "menu": "롤블로바(글루텐프리 머랭롤) 12,000원~", "distanceKm": 2.76, "kakao": ""}]};
+const PLACES = BUNDLE.places;
+const BORDER = BUNDLE.border;
+
+const BOUNDS = { minLat: 37.5528, maxLat: 37.5798, minLng: 126.9145, maxLng: 126.9482 };
+const VW = 800, VH = 560, PAD = 40;
+
+function proj(lat, lng) {
+  const x = PAD + ((lng - BOUNDS.minLng) / (BOUNDS.maxLng - BOUNDS.minLng)) * (VW - PAD * 2);
+  const y = PAD + ((BOUNDS.maxLat - lat) / (BOUNDS.maxLat - BOUNDS.minLat)) * (VH - PAD * 2);
+  return { x, y };
+}
+
+const GROUP_COLOR = {
+  "연희동": "var(--c-yeonhui)",
+  "연남권": "var(--c-yeonnam)",
+  "홍대·서교": "var(--c-hongdae)",
+  "신촌·이대·증가로": "var(--c-sinchon)"
+};
+const GROUP_CLASS = {
+  "연희동": "area-yeonhui",
+  "연남권": "area-yeonnam",
+  "홍대·서교": "area-hongdae",
+  "신촌·이대·증가로": "area-sinchon"
+};
+
+const LANDMARKS = [
+  { name: "연희교차로", lat: 37.565723, lng: 126.930235 },
+  { name: "홍대입구역", lat: 37.557527, lng: 126.924467 },
+  { name: "신촌역", lat: 37.556294, lng: 126.939986 },
+  { name: "이대역", lat: 37.556761, lng: 126.945857 }
+];
+
+const ROADS = [
+  { name: "연희로", w: 9, pts: [[37.575, 126.938], [37.5694, 126.9332], [37.5657, 126.9302], [37.5606, 126.9264], [37.5575, 126.9245]] },
+  { name: "양화로·신촌로", w: 10, pts: [[37.554, 126.915], [37.5575, 126.9245], [37.5563, 126.9400], [37.5568, 126.9459]] },
+  { name: "성미산로", w: 6, pts: [[37.5642, 126.9155], [37.5641, 126.9246], [37.5621, 126.9268], [37.5657, 126.9302]] },
+  { name: "연남로", w: 6, pts: [[37.5667, 126.9168], [37.5638, 126.9203], [37.5611, 126.9218], [37.5575, 126.9245]] },
+  { name: "증가로", w: 7, pts: [[37.579, 126.921], [37.5778, 126.9233], [37.5698, 126.9314], [37.5657, 126.9302]] },
+  { name: "동교로", w: 6, pts: [[37.5570, 126.9198], [37.5617, 126.9258], [37.5644, 126.9263]] }
+];
+
+let activeFilter = safeGet("session", "mf_filter") || "all";
+let searchQuery = "";
+let selectedId = null;
+let sheetTab = "info";
+let gmapLoadedId = null;
+let scale = 1.0, tx = 0, ty = 0;
+let isDragging = false, dragMoved = false, startX = 0, startY = 0, startTx = 0, startTy = 0;
+
+function isSaved(id) { return safeGet("local", "save_" + id) === "1"; }
+function isVisited(id) { return safeGet("local", "visit_" + id) === "1"; }
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 1800);
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function updateStats() {
+  let s = 0, v = 0;
+  for (const p of PLACES) {
+    if (isSaved(p.id)) s++;
+    if (isVisited(p.id)) v++;
+  }
+  document.getElementById("savedCount").textContent = String(s);
+  document.getElementById("visitedCount").textContent = String(v);
+}
+
+function getFiltered() {
+  const q = searchQuery.trim().toLowerCase();
+  return PLACES.filter(p => {
+    if (activeFilter === "saved" && !isSaved(p.id)) return false;
+    if (activeFilter !== "all" && activeFilter !== "saved" && p.group !== activeFilter) return false;
+    if (q) {
+      const hay = (p.name + " " + p.area + " " + p.menu + " " + p.note + " " + p.address).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderFilterBar() {
+  const counts = { all: PLACES.length, saved: PLACES.filter(p => isSaved(p.id)).length };
+  for (const g of ["연희동", "연남권", "홍대·서교", "신촌·이대·증가로"]) {
+    counts[g] = PLACES.filter(p => p.group === g).length;
+  }
+  const items = [
+    ["all", `전체 ${counts.all}`],
+    ["연희동", `연희동 ${counts["연희동"]}`],
+    ["연남권", `연남권 ${counts["연남권"]}`],
+    ["홍대·서교", `홍대·서교 ${counts["홍대·서교"]}`],
+    ["신촌·이대·증가로", `신촌·이대·증가로 ${counts["신촌·이대·증가로"]}`],
+    ["saved", `찜 ${counts.saved}`]
+  ];
+  const bar = document.getElementById("filterBar");
+  bar.innerHTML = items.map(([k, label]) =>
+    `<button type="button" class="filter-btn ${activeFilter === k ? "active" : ""}" data-f="${k}">${label}</button>`
+  ).join("");
+  bar.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeFilter = btn.getAttribute("data-f");
+      safeSet("session", "mf_filter", activeFilter);
+      renderFilterBar();
+      renderMapPins();
+      renderList();
+    });
+  });
+}
+
+function drawStaticMap() {
+  const roadG = document.getElementById("mapRoads");
+  const roadLblG = document.getElementById("mapRoadLabels");
+  roadG.innerHTML = ROADS.map(r => {
+    const d = r.pts.map((pt, i) => {
+      const c = proj(pt[0], pt[1]);
+      return (i === 0 ? "M" : "L") + c.x.toFixed(1) + " " + c.y.toFixed(1);
+    }).join(" ");
+    return `<path d="${d}" stroke-width="${r.w}" opacity="0.95"/>`;
+  }).join("");
+  roadLblG.innerHTML = ROADS.map(r => {
+    const mid = r.pts[Math.floor(r.pts.length / 2)];
+    const c = proj(mid[0], mid[1]);
+    return `<text class="road-label" x="${(c.x + 6).toFixed(1)}" y="${(c.y - 6).toFixed(1)}">${escapeHtml(r.name)}</text>`;
+  }).join("");
+
+  const lmG = document.getElementById("mapLandmarks");
+  lmG.innerHTML = LANDMARKS.map(l => {
+    const c = proj(l.lat, l.lng);
+    return `<g>
+      <rect x="${(c.x - 4).toFixed(1)}" y="${(c.y - 4).toFixed(1)}" width="8" height="8" rx="2" fill="var(--brand-red)" opacity="0.78"/>
+      <text class="landmark-text" x="${c.x.toFixed(1)}" y="${(c.y + 15).toFixed(1)}" text-anchor="middle">${escapeHtml(l.name)}</text>
+    </g>`;
+  }).join("");
+}
+
+function applyTransform() {
+  document.getElementById("mapWorld").setAttribute("transform", `translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${scale.toFixed(3)})`);
+}
+
+function clampPan() {
+  const maxX = 120 * scale, maxY = 90 * scale;
+  const minX = VW - VW * scale - maxX;
+  const minY = VH - VH * scale - maxY;
+  tx = Math.min(maxX, Math.max(minX, tx));
+  ty = Math.min(maxY, Math.max(minY, ty));
+}
+
+function zoomBy(factor, cx = VW / 2, cy = VH / 2) {
+  const next = Math.min(4.2, Math.max(0.85, scale * factor));
+  const k = next / scale;
+  tx = cx - (cx - tx) * k;
+  ty = cy - (cy - ty) * k;
+  scale = next;
+  clampPan();
+  applyTransform();
+  renderMapPins();
+}
+
+function renderMapPins() {
+  const list = getFiltered();
+  const g = document.getElementById("mapPins");
+  const inv = 1 / scale;
+
+  g.innerHTML = list.map(p => {
+    const c = proj(p.lat, p.lng);
+    const isSel = p.id === selectedId;
+    const saved = isSaved(p.id);
+    const col = GROUP_COLOR[p.group] || "var(--c-yeonhui)";
+    const r = (isSel ? 12 : (saved ? 9.5 : 8)) * Math.max(0.58, inv * 0.92);
+    const showLabel = isSel || saved || scale >= 1.55;
+    const shortName = p.name.length > 9 ? p.name.slice(0, 8) + "…" : p.name;
+    return `<g class="pin" data-id="${escapeHtml(p.id)}" transform="translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})">
+      ${isSel ? `<circle r="${(r + 6 * inv).toFixed(1)}" fill="${col}" opacity="0.22"/>` : ""}
+      <circle r="${r.toFixed(1)}" fill="${col}" stroke="${saved ? "#FFD54F" : "#FFFFFF"}" stroke-width="${((isSel ? 3 : 2) * Math.max(0.55, inv)).toFixed(1)}"/>
+      ${saved ? `<circle r="${(r * 0.36).toFixed(1)}" fill="#FFFFFF"/>` : ""}
+      ${showLabel ? `<text class="pin-label" y="${(-r - 4 * Math.max(0.6, inv)).toFixed(1)}" text-anchor="middle" style="font-size:${(10.5 * Math.max(0.55, inv)).toFixed(1)}px">${escapeHtml(shortName)}</text>` : ""}
+    </g>`;
+  }).join("");
+
+  g.querySelectorAll(".pin").forEach(el => {
+    el.addEventListener("click", (e) => {
+      if (dragMoved) return;
+      e.stopPropagation();
+      openPlace(el.getAttribute("data-id"));
+    });
+  });
+}
+
+function centerOnPlace(p) {
+  const c = proj(p.lat, p.lng);
+  if (scale < 1.5) scale = 1.65;
+  tx = VW / 2 - c.x * scale;
+  ty = VH / 2 - c.y * scale;
+  clampPan();
+  applyTransform();
+  renderMapPins();
+}
+
+function copyText(txt, msg) {
+  fallbackCopy(txt, msg);
+}
+function fallbackCopy(txt, msg) {
+  const ta = document.createElement("textarea");
+  ta.value = txt;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); showToast(msg); } catch (e) { showToast("복사 실패: 직접 선택해 주세요"); }
+  document.body.removeChild(ta);
+}
+
+function renderSheetContent(p) {
+  const saved = isSaved(p.id);
+  const visited = isVisited(p.id);
+  const areaCls = GROUP_CLASS[p.group] || "area-yeonhui";
+  const hasWarn = /임시휴무|상충/.test(p.hoursSat + " " + p.note);
+
+  let galleryHtml = "";
+  if (p.photos && p.photos.length > 0) {
+    const cls = p.photos.length > 1 ? "gallery multi" : "gallery";
+    galleryHtml = `<div class="${cls}">` +
+      p.photos.map((s, i) => `<img src="${escapeHtml(s)}" alt="${escapeHtml(p.name)} 사진 ${i + 1}">`).join("") +
+      `</div>`;
+  } else {
+    galleryHtml = `<div class="photo-empty">
+      <span>공개된 대표 사진이 없어요</span>
+      <span>아래 인스타·지도 링크에서 최신 사진을 볼 수 있어요</span>
+    </div>`;
+  }
+
+  const actions = [];
+  if (p.instagram) actions.push(`<a class="action-btn insta" href="${escapeHtml(p.instagram)}">📷 인스타</a>`);
+  if (p.phone) actions.push(`<a class="action-btn tel" href="tel:${escapeHtml(p.phone)}">📞 전화</a>`);
+  if (p.mapUrl) actions.push(`<a class="action-btn kakao" href="${escapeHtml(p.mapUrl)}">🗺️ ${escapeHtml(p.mapLabel)}</a>`);
+  actions.push(`<button type="button" class="action-btn" id="btnShare">📤 공유</button>`);
+
+  document.getElementById("tabInfo").innerHTML = `
+    ${galleryHtml}
+    <div class="sheet-body">
+      <div class="badge-row">
+        <span class="tag ${areaCls}">${escapeHtml(p.area)}</span>
+        ${p.distanceKm != null ? `<span class="tag neutral">연희동 중심 ${p.distanceKm}km</span>` : ""}
+        <span class="tag ${p.confLevel === "low" ? "conf-low" : "neutral"}">${escapeHtml(p.confShort)}</span>
+      </div>
+
+      <div class="detail-head">
+        <div>
+          <h2 class="detail-title">${escapeHtml(p.name)}</h2>
+          ${p.rating ? `<div class="detail-rating">${escapeHtml(p.rating)}</div>` : ""}
+        </div>
+        <div class="mark-group">
+          <button type="button" class="mark-btn ${saved ? "saved" : ""}" id="btnSave">${saved ? "♥ 찜" : "♡ 찜"}</button>
+          <button type="button" class="mark-btn ${visited ? "visited" : ""}" id="btnVisit">${visited ? "✓ 감" : "다녀옴"}</button>
+        </div>
+      </div>
+
+      ${hasWarn ? `<div class="warn-box">⚠️ 영업시간 상충 또는 임시휴무 표시가 있어요. 방문 전 인스타·전화로 확인해 주세요.</div>` : ""}
+
+      <div class="menu-box">
+        <span class="label">머랭롤 · 카페 소개</span>
+        <strong>${escapeHtml(p.menu)}</strong><br>
+        ${escapeHtml(p.note)}
+      </div>
+
+      <ul class="info-list">
+        <li>
+          <span class="k">주소</span>
+          <span>${escapeHtml(p.address)} <button type="button" class="copy-inline" id="btnCopyAddr">복사</button></span>
+        </li>
+        <li><span class="k">토요일</span><span>${escapeHtml(p.hoursSat)}</span></li>
+        <li><span class="k">전체</span><span>${escapeHtml(p.hoursAll)}</span></li>
+        ${p.phone ? `<li><span class="k">전화</span><span>${escapeHtml(p.phone)}</span></li>` : ""}
+        ${p.instaLabel ? `<li><span class="k">인스타</span><span>${escapeHtml(p.instaLabel)}</span></li>` : ""}
+      </ul>
+
+      <div class="actions">${actions.join("")}</div>
+    </div>
+  `;
+
+  document.getElementById("btnCopyAddr").addEventListener("click", () => copyText(p.address, "주소를 복사했어요"));
+  document.getElementById("btnShare").addEventListener("click", () => {
+    const shareText = `[${p.name}] ${p.menu}\n주소: ${p.address}${p.mapUrl ? "\n지도: " + p.mapUrl : ""}`;
+    if (navigator.share) {
+      navigator.share({ title: p.name, text: shareText }).catch(() => copyText(shareText, "복사 완료 · 아래 주소 길게 눌러도 복사돼요"));
+    } else {
+      copyText(shareText, "복사 완료 · 아래 주소 길게 눌러도 복사돼요");
+    }
+  });
+  document.getElementById("btnSave").addEventListener("click", () => {
+    if (isSaved(p.id)) safeRemove("local", "save_" + p.id);
+    else safeSet("local", "save_" + p.id, "1");
+    updateStats(); renderFilterBar(); renderSheetContent(p); renderMapPins(); renderList();
+  });
+  document.getElementById("btnVisit").addEventListener("click", () => {
+    if (isVisited(p.id)) safeRemove("local", "visit_" + p.id);
+    else safeSet("local", "visit_" + p.id, "1");
+    updateStats(); renderSheetContent(p); renderList();
+  });
+
+  document.getElementById("gmapCaption").textContent = `${p.name} · ${p.address} (실제 구글맵 위치 핀)`;
+  if (sheetTab === "gmap") ensureGmap(p);
+}
+
+function ensureGmap(p) {
+  const gUrl = p.googleMaps || `https://www.google.com/maps/search/?api=1&query=${p.lat.toFixed(6)},${p.lng.toFixed(6)}`;
+  document.getElementById("gmapExtGoogle").setAttribute("href", gUrl);
+  const kEl = document.getElementById("gmapExtKakao");
+  if (p.kakao) {
+    kEl.setAttribute("href", p.kakao);
+    kEl.style.display = "inline-flex";
+  } else {
+    kEl.style.display = "none";
+  }
+}
+
+function openPlace(id) {
+  const p = PLACES.find(x => x.id === id);
+  if (!p) return;
+  selectedId = p.id;
+  sheetTab = "info";
+  updateSheetTabs();
+  renderSheetContent(p);
+  renderMapPins();
+  renderList();
+  document.getElementById("detailSheet").classList.add("open");
+  document.getElementById("sheetBackdrop").classList.add("open");
+}
+
+function closeSheet() {
+  document.getElementById("detailSheet").classList.remove("open");
+  document.getElementById("sheetBackdrop").classList.remove("open");
+}
+
+function updateSheetTabs() {
+  document.querySelectorAll(".stab").forEach(b => b.classList.toggle("active", b.getAttribute("data-tab") === sheetTab));
+  document.getElementById("tabInfo").style.display = sheetTab === "info" ? "block" : "none";
+  document.getElementById("tabGmap").style.display = sheetTab === "gmap" ? "block" : "none";
+  if (sheetTab === "gmap" && selectedId) {
+    const p = PLACES.find(x => x.id === selectedId);
+    if (p) ensureGmap(p);
+  }
+}
+
+function renderList() {
+  const list = getFiltered();
+  document.getElementById("listTitle").textContent = activeFilter === "all" ? "전체 판매처" : (activeFilter === "saved" ? "찜한 곳" : activeFilter);
+  document.getElementById("visibleCount").textContent = list.length + "곳";
+  const box = document.getElementById("shopList");
+  if (list.length === 0) {
+    box.innerHTML = `<div class="menu-box" style="text-align:center;color:var(--muted);">조건에 맞는 가게가 없어요.</div>`;
+    return;
+  }
+  box.innerHTML = list.map(p => {
+    const sel = p.id === selectedId ? "selected" : "";
+    const badges = [];
+    if (isSaved(p.id)) badges.push(`<span class="mini-tag saved">찜</span>`);
+    if (isVisited(p.id)) badges.push(`<span class="mini-tag visited">감</span>`);
+    if (/임시휴무/.test(p.hoursSat + " " + p.note)) badges.push(`<span class="mini-tag warn">휴무확인</span>`);
+    const thumb = p.photos.length > 0
+      ? `<img class="thumb" src="${escapeHtml(p.photos[0])}" alt="${escapeHtml(p.name)}">`
+      : `<div class="thumb-fallback">${escapeHtml(p.name.charAt(0))}</div>`;
+    return `<button type="button" class="shop-item ${sel}" data-id="${escapeHtml(p.id)}">
+      ${thumb}
+      <div class="shop-meta">
+        <div class="shop-top">
+          <span class="shop-name">${escapeHtml(p.name)}</span>
+          <span class="mini-tag">${escapeHtml(p.area)}</span>
+          ${badges.join("")}
+        </div>
+        <div class="shop-menu">${escapeHtml(p.menu)}</div>
+        <div class="shop-sub">${escapeHtml(p.hoursSat)}${p.phone ? " · " + escapeHtml(p.phone) : ""}</div>
+      </div>
+    </button>`;
+  }).join("");
+
+  box.querySelectorAll(".shop-item").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-id");
+      const p = PLACES.find(x => x.id === id);
+      if (p) centerOnPlace(p);
+      openPlace(id);
+    });
+  });
+}
+
+function renderBorder() {
+  document.getElementById("borderList").innerHTML = BORDER.map(b =>
+    `<div>· <strong>${escapeHtml(b.name)}</strong> (${escapeHtml(b.area)}, ${b.distanceKm}km) — ${escapeHtml(b.menu)} ${b.kakao ? `<a href="${escapeHtml(b.kakao)}">지도</a>` : ""}</div>`
+  ).join("");
+}
+
+const vp = document.getElementById("mapViewport");
+const activePointers = new Map();
+let pinchStartDist = 0, pinchStartScale = 1, pinchMidWorldX = 0, pinchMidWorldY = 0;
+let lastTapTime = 0;
+
+function clientToSvg(clientX, clientY) {
+  const rect = vp.getBoundingClientRect();
+  return {
+    x: (clientX - rect.left) * (VW / rect.width),
+    y: (clientY - rect.top) * (VH / rect.height)
+  };
+}
+
+function getPinchState() {
+  const pts = Array.from(activePointers.values());
+  const dx = pts[1].clientX - pts[0].clientX;
+  const dy = pts[1].clientY - pts[0].clientY;
+  return {
+    dist: Math.hypot(dx, dy),
+    midX: (pts[0].clientX + pts[1].clientX) / 2,
+    midY: (pts[0].clientY + pts[1].clientY) / 2
+  };
+}
+
+vp.addEventListener("pointerdown", e => {
+  if (e.target.closest(".map-controls")) return;
+  activePointers.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY });
+  try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+
+  if (activePointers.size === 1) {
+    isDragging = true;
+    dragMoved = false;
+    startX = e.clientX;
+    startY = e.clientY;
+    startTx = tx;
+    startTy = ty;
+    const now = Date.now();
+    if (now - lastTapTime < 280 && !e.target.closest(".pin")) {
+      const p = clientToSvg(e.clientX, e.clientY);
+      zoomBy(scale > 2.4 ? 0.6 : 1.55, p.x, p.y);
+      lastTapTime = 0;
+    } else {
+      lastTapTime = now;
+    }
+  } else if (activePointers.size === 2) {
+    isDragging = false;
+    dragMoved = true;
+    const ps = getPinchState();
+    const mid = clientToSvg(ps.midX, ps.midY);
+    pinchStartDist = ps.dist || 1;
+    pinchStartScale = scale;
+    pinchMidWorldX = (mid.x - tx) / scale;
+    pinchMidWorldY = (mid.y - ty) / scale;
+  }
+});
+
+vp.addEventListener("pointermove", e => {
+  if (!activePointers.has(e.pointerId)) return;
+  activePointers.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY });
+
+  if (activePointers.size === 2) {
+    dragMoved = true;
+    const ps = getPinchState();
+    const mid = clientToSvg(ps.midX, ps.midY);
+    const nextScale = Math.min(4.8, Math.max(0.85, pinchStartScale * (ps.dist / pinchStartDist)));
+    scale = nextScale;
+    tx = mid.x - pinchMidWorldX * scale;
+    ty = mid.y - pinchMidWorldY * scale;
+    clampPan();
+    applyTransform();
+    renderMapPins();
+  } else if (activePointers.size === 1 && isDragging) {
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMoved = true;
+    const rect = vp.getBoundingClientRect();
+    tx = startTx + dx * (VW / rect.width);
+    ty = startTy + dy * (VH / rect.height);
+    clampPan();
+    applyTransform();
+  }
+});
+
+function endPointer(e) {
+  activePointers.delete(e.pointerId);
+  if (activePointers.size === 1) {
+    const rem = Array.from(activePointers.values())[0];
+    isDragging = true;
+    startX = rem.clientX;
+    startY = rem.clientY;
+    startTx = tx;
+    startTy = ty;
+  } else if (activePointers.size === 0) {
+    isDragging = false;
+    setTimeout(() => { dragMoved = false; }, 40);
+  }
+}
+vp.addEventListener("pointerup", endPointer);
+vp.addEventListener("pointercancel", endPointer);
+
+// Extra mouse/trackpad wheel zoom support
+vp.addEventListener("wheel", e => {
+  e.preventDefault();
+  const p = clientToSvg(e.clientX, e.clientY);
+  const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+  zoomBy(factor, p.x, p.y);
+}, { passive: false });
+
+document.getElementById("zoomIn").addEventListener("click", () => zoomBy(1.38));
+document.getElementById("zoomOut").addEventListener("click", () => zoomBy(1 / 1.38));
+document.getElementById("zoomReset").addEventListener("click", () => { scale = 1.0; tx = 0; ty = 0; applyTransform(); renderMapPins(); });
+document.getElementById("sheetClose").addEventListener("click", closeSheet);
+document.getElementById("sheetBackdrop").addEventListener("click", closeSheet);
+document.querySelectorAll(".stab").forEach(b => b.addEventListener("click", () => { sheetTab = b.getAttribute("data-tab"); updateSheetTabs(); }));
+document.getElementById("searchInput").addEventListener("input", e => { searchQuery = e.target.value; renderMapPins(); renderList(); });
+
+drawStaticMap();
+updateStats();
+renderFilterBar();
+renderMapPins();
+renderList();
+renderBorder();
+</script>
+</body>
+</html>
