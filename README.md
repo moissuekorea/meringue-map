@@ -2,7 +2,7 @@
 
 연희동·연남·홍대·신촌·이대 일대 머랭롤 판매처 36곳의 위치, 실제 머랭롤 사진, 영업시간·인스타그램 정보를 한눈에 볼 수 있는 정적 웹 지도입니다.
 
-- 라이브: https://moissuekorea.github.io/yeonhui-meringue-map/
+- 라이브: https://moissuekorea.github.io/meringue-map/
 - 조사 기준일: 2026년 12월 26일
 - 순수 정적 파일(HTML/CSS/JS + JPG 이미지)로, GitHub Pages에서 그대로 서빙됩니다.
 - 외부 서비스나 개인 계정 정보, 추적 스크립트는 포함하지 않습니다.
